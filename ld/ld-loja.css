@@ -418,6 +418,14 @@ h1, h2, .showcase__title, .section-title, .catalog__title, .product-details__nam
   .ld-fb-price { margin-left: 0; text-align: left; }
   .product-details__floating-buy { left: 10px !important; right: 10px !important; bottom: 10px !important; width: auto !important; max-width: none !important; transform: none !important; }
   #floating_buy_button { flex: 1; justify-content: center; }
+  /* 01/12/2026: compra sempre a mao no celular (a barra so aparecia depois de rolar alem do botao) */
+  .product-details__floating-buy { display: flex !important; }
+  body:has(.product-details__floating-buy) { padding-bottom: 86px; }
+  body:has(.product-details__floating-buy) .floating-whatsapp { bottom: 92px !important; }
+  /* topo mais curto: sem as setas da galeria (a foto grande ja arrasta) e miniaturas menores */
+  .product-details__left .theme-gallery__arrows { display: none !important; }
+  .product-details__left .theme-gallery__thumbnails { margin-top: 6px !important; }
+  .product-details__left .theme-gallery__thumbnail { height: 46px !important; width: auto !important; object-fit: contain; }
 }
 /* bloco de preço sem espaços vazios */
 #form_comprar #economize:empty, #form_comprar #detalhes_formas:empty { display: none !important; }

@@ -425,6 +425,20 @@
     $$('.slick-slide[aria-hidden]').forEach(function (e) { e.removeAttribute('aria-hidden'); });
   }
 
+  /* ---------- produto com variacao: nao abrir num tamanho sem estoque (01/12/2026) ----------
+     A Tray seleciona a primeira variacao mesmo sem estoque e a pagina abre com "nao encontra-se disponivel"
+     no lugar do preco. Se a selecionada estiver sem estoque e houver outra com estoque, seleciona a primeira com estoque. */
+  function variacaoComEstoque() {
+    if (variacaoComEstoque.feito) return;
+    var sel = $('li[data-id][class*="variacao-"].selecionada');
+    if (!sel || !sel.classList.contains('sem_estoque')) return;
+    var ok = $$('li[data-id][class*="variacao-"]', sel.parentNode).filter(function (l) { return !l.classList.contains('sem_estoque'); })[0];
+    if (!ok) return;
+    variacaoComEstoque.feito = true;
+    var alvo = $('label', ok) || $('input[type=radio]', ok);
+    if (alvo) alvo.click();
+  }
+
   function init() {
     d.documentElement.classList.add('ld');
     announce(); header(); linksQuebrados(); menuCalc(); menuIcons(); vantagens(); homeTop(); homeLayout(); campeoes(); lojaFisica(); footerMobile(); calculadora(); a11y(); product(); productExtras(); cards(); badges(); reveal();
@@ -440,5 +454,5 @@
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init); else init();
   // o tema monta os carross\u00e9is (slick) no load: refaz o layout da home depois disso
-  addEventListener('load', function () { setTimeout(homeLayout, 300); setTimeout(a11y, 800); });
+  addEventListener('load', function () { setTimeout(homeLayout, 300); setTimeout(a11y, 800); setTimeout(variacaoComEstoque, 200); });
 })();
