@@ -328,17 +328,18 @@
     }
   }
 
-  /* ---------- selo de desconto nos cards (aparece sozinho quando houver promo\u00e7\u00e3o vigente) ---------- */
+  /* ---------- promo\u00e7\u00e3o nos cards: marca o card e p\u00f5e "Economize R$ x" abaixo do pre\u00e7o
+     (o selo -x% \u00e9 o da pr\u00f3pria Tray, restilizado no CSS; o pre\u00e7o "Por" \u00e9 o .product__price--special) ---------- */
   function badges() {
     $$('.product').forEach(function (p) {
       if (p.dataset.ldOff) return;
-      var old = $('.product__price--old, .product__price__old, .product__old-price, del', p), now = $('.product__price__value, .product__price--offer, .product__price--promotional', p);
+      var old = $('.product__price--old .product__price__value', p), now = $('.product__price--special .product__price__value, .product__price--promotional', p);
       if (!old || !now) return;
       var a = num(old.textContent), b = num(now.textContent); if (!a || !b || b >= a) return;
-      p.dataset.ldOff = 1;
-      var pct = Math.round((1 - b / a) * 100); if (pct < 3) return;
-      var tag = d.createElement('span'); tag.className = 'ld-off'; tag.textContent = '-' + pct + '%';
-      var box = $('.product__image-outline', p) || p; box.style.position = 'relative'; box.appendChild(tag);
+      p.dataset.ldOff = 1; p.classList.add('ld-promo');
+      var eco = d.createElement('span'); eco.className = 'ld-save';
+      eco.textContent = 'Economize R$ ' + (a - b).toFixed(2).replace('.', ',');
+      (now.closest('.product__price') || now).insertAdjacentElement('afterend', eco);
     });
   }
 

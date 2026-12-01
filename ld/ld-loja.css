@@ -661,3 +661,34 @@ section.instagram { display: none !important; }
 
 /* icones da secao de vantagens original do tema (120x90 exibidos em 60x60): sem esticar. Nossa faixa .ld-vant substitui a secao */
 .feature__icon img, img.feature__icon { object-fit: contain !important; }
+
+/* ---------- promoção nos cards (27/11/2026) ----------
+   o selo -x% da Tray ficava no meio do topo, meio pra fora do card (cortado), com fonte de 8px;
+   o "De" e o "Por" saíam iguais e o preço promocional não se destacava */
+:root { --ld-sale: #e11d48; --ld-sale-soft: #fff1f3; }
+.product:not(.product--compact) > .product__label--sale { position: absolute !important; top: 12px !important; right: 12px !important; left: auto !important; transform: none !important; z-index: 4; margin: 0 !important; background: var(--ld-sale) !important; color: #fff !important; font-family: var(--ld-head) !important; font-weight: 800 !important; font-size: .95rem !important; line-height: 1 !important; padding: 6px 10px !important; border-radius: 8px !important; box-shadow: 0 4px 12px rgba(225, 29, 72, .3); letter-spacing: .01em; }
+.product:not(.product--compact) > .product__label--sale span[aria-hidden] { font-size: .7rem; text-transform: uppercase; margin-left: 2px; }
+.product--compact > .product__label--sale { background: var(--ld-sale) !important; color: #fff !important; }
+.product.ld-promo:not(.product--compact), .product:not(.product--compact):has(.product__price--special) { border-color: #f3a3b5 !important; }
+.product__offer .product__price--old { display: block; color: #9a9aa6 !important; font-size: .8rem !important; font-family: var(--ld-body) !important; font-weight: 500 !important; line-height: 1.2 !important; }
+.product__offer .product__price--old .product__price__value { text-decoration: line-through; text-decoration-thickness: 1px; }
+.product__offer .product__price--special { display: block; color: var(--ld-sale) !important; }
+.product__offer .product__price--special .product__price__value { color: var(--ld-sale) !important; }
+.product__offer .product__price--special .product__price__label { display: none; }
+.ld-save { display: inline-block; align-self: flex-start; margin: 4px 0 2px; padding: 3px 8px; border-radius: 6px; background: var(--ld-sale-soft); color: var(--ld-sale); font-size: .72rem; font-weight: 800; line-height: 1.3; }
+.product--compact .ld-save { display: none; }
+/* contador da promoção: menor e na cor da oferta */
+.product .timer--showcase { background: var(--ld-sale-soft) !important; color: var(--ld-sale) !important; border-radius: 10px !important; padding: 6px 8px !important; }
+.product .timer--showcase .timer__title { font-size: .7rem !important; font-weight: 700; color: var(--ld-sale) !important; }
+.product .timer--showcase .timer__time, .product .timer--showcase .timer__unit { color: var(--ld-ink) !important; font-size: .95rem !important; font-weight: 800; }
+.ld-off { display: none !important; }
+/* página do produto em promoção: selo vermelho, "De" riscado, preço em vermelho e "Economize" numa linha só
+   (o h5 #economize da Tray saía numa caixinha com borda e o valor fora dela) */
+.product-details__form > .product__label--sale { display: inline-flex !important; align-items: baseline; gap: 3px; position: static !important; transform: none !important; background: var(--ld-sale) !important; color: #fff !important; font-family: var(--ld-head) !important; font-weight: 800 !important; font-size: 1rem !important; line-height: 1 !important; padding: 6px 12px !important; border-radius: 8px !important; margin: 0 0 8px !important; }
+.product-details__form > .product__label--sale span[aria-hidden] { font-size: .72rem; text-transform: uppercase; }
+.product-details__form:has(> .product__label--sale) #form_comprar #precoDe { color: #9a9aa6 !important; font-size: .95rem !important; text-decoration: line-through; text-decoration-thickness: 1px; }
+.product-details__form:has(> .product__label--sale) #form_comprar .PrecoPrincipal { color: var(--ld-sale) !important; }
+.product-details__form:has(> .product__label--sale) #form_comprar #economize { display: inline-flex !important; align-items: baseline; gap: 4px; margin: 8px 0 0 !important; padding: 4px 10px !important; border: 0 !important; border-radius: 6px; background: var(--ld-sale-soft) !important; color: var(--ld-sale) !important; font-family: var(--ld-body) !important; font-size: .85rem !important; font-weight: 800 !important; line-height: 1.3 !important; }
+.product-details__form:has(> .product__label--sale) #form_comprar #economize * { border: 0 !important; background: none !important; color: inherit !important; padding: 0 !important; margin: 0 !important; font: inherit !important; text-decoration: none !important; }
+.product-details .timer:not(.timer--showcase) { background: var(--ld-sale-soft) !important; border-radius: 12px !important; }
+.product-details .timer:not(.timer--showcase) .timer__title { color: var(--ld-sale) !important; font-weight: 700; }
